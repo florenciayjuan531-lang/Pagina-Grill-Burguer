@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BurgerHouse - Las Mejores Hamburguesas Artesanales</title>
+  <link rel="shortcut icon" href="favicon5.png" type="image/x-icon">
+  <link rel="stylesheet" href="Grillburguerr.css">
+  <style>
+    /* SOLUCIÓN DEFINITIVA: Forzar título del menú */
+    .menu-section h2 {
+      font-size: 3.5rem !important;
+      margin-bottom: 20px !important;
+      text-align: center !important;
+      background: linear-gradient(45deg, #ff6b35, #f7931e) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: 0 0 30px rgba(255, 107, 53, 0.3) !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      width: auto !important;
+      position: relative !important;
+      z-index: 100 !important;
+    }
+
+    .menu-subtitle {
+      font-size: 1.2rem !important;
+      color: #ccc !important;
+      margin-bottom: 60px !important;
+      text-align: center !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    /* SOLUCIÓN: Arreglar el botón de "Sobre Nosotros" */
+    .contenedor-boton {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .boton-redondeado {
+      background-color: #E6521F !important;
+      color: white !important;
+      padding: 12px 24px !important;
+      border: none !important;
+      border-radius: 25px !important;
+      font-size: 16px !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      display: inline-block !important;
+    }
+
+    .boton-redondeado:hover {
+      background-color: #EA2F14 !important;
+      transform: translateY(-2px) !important;
+    }
+
+    .boton-redondeado:active {
+      transform: translateY(0) !important;
+    }
+
+    /* Eliminar subrayados en títulos */
+    h2 {
+      text-decoration: none !important;
+    }
+
+    h2 a {
+      text-decoration: none !important;
+      color: inherit !important;
+      pointer-events: none !important;
+    }
+
+    /* Estilos para la ventana emergente */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      animation: modalAppear 0.3s ease;
+    }
+
+    @keyframes modalAppear {
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-content h3 {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      font-size: 1.2rem;
+      color: white;
+      margin-bottom: 25px;
+    }
+
+    .modal-close-btn {
+      background-color: white;
+      color: #ff6b35;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegación -->
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero">
+    <h1>Grill & Burguer </h1>
+    <p>Las hamburguesas más deliciosas de la ciudad</p>
+    <button onclick="location.href='#menu'">Ver Menú</button>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="nosotros" class="sobre-nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>
+      En Grill & Burguer nos apasiona crear las mejores hamburguesas caseras. 
+      Utilizamos ingredientes frescos y de la más alta calidad, 
+      y recetas únicas que harán que cada bocado sea una experiencia inolvidable de pasion y sabor. 
+      Desde 2024, hemos servido a miles de clientes satisfechos que vuelven por más.
+    </p>
+    <div class="contenedor-boton">
+      <a href="nosotros.html">
+        <button class="boton-redondeado">Haz clic aquí</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- Menú -->
+  <section id="menu" class="menu-section">
+    <h2>Nuestro Menú</h2>
+    <p class="menu-subtitle">Descubre nuestras deliciosas creaciones</p>
+
+    <div class="carousel-container">
+      <div class="carousel" id="carousel">
+        <!-- Los items se generarán dinámicamente -->
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="control-btn" id="prevBtn">❮</button>
+      <button class="auto-play-btn" id="autoPlayBtn">▶ Auto</button>
+      <button class="control-btn" id="nextBtn">❯</button>
+    </div>
+
+    <div class="indicators" id="indicators"></div>
+  </section>
+
+  <!-- Ventana emergente para pedidos -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <h3>¡Pedido Confirmado! 🍔</h3>
+      <p>Tu pedido está siendo preparado</p>
+      <button class="modal-close-btn" id="modalCloseBtn">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const menuItems = [
+      {
+        name: "Classic Burger",
+        description: "",
+        price: "$5.000",
+        image: "clasica.jpeg" 
+      },
+      {
+        name: "Triple Cheese Bacon",
+        description: "",
+        price: "$7.000",
+        image: "trple chesse bacon.jpeg" 
+      },
+      {
+        name: "Simple Cheese Bacon",
+        description: "",
+        price: "$5.500",
+        image: "simple.jpg.jpeg"
+      },
+      {
+        name: "Cheese Burguer",
+        description: "",
+        price: "$6.500",
+        image: "chesse burguer.jpeg"
+      },
+      {
+        name: "Argenta",
+        description: "",
+        price: "$8.000",
+        image: "argenta.png"
+      },
+      {
+        name: "Monster Burger",
+        description: "",
+        price: "$8.000",
+        image: "hamburguesa ultima.png"
+      }
+    ];
+
+    const carousel = document.getElementById('carousel');
+    const indicatorsContainer = document.getElementById('indicators');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const autoPlayBtn = document.getElementById('autoPlayBtn');
+
+    let currentIndex = 0;
+    let autoPlayInterval = null;
+    let isAutoPlaying = false;
+
+    // Crear items del carrusel
+    menuItems.forEach((item, index) => {
+      const carouselItem = document.createElement('div');
+      carouselItem.className = 'carousel-item';
+      carouselItem.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <div class="item-content">
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <div class="price">${item.price}</div>
+          <button class="order-btn">Ordenar Ahora</button>
+        </div>
+      `;
+      carousel.appendChild(carouselItem);
+
+      // Crear indicador
+      const indicator = document.createElement('div');
+      indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+      indicator.addEventListener('click', () => goToSlide(index));
+      indicatorsContainer.appendChild(indicator);
+    });
+
+    const items = document.querySelectorAll('.carousel-item');
+    const indicators = document.querySelectorAll('.indicator');
+
+    function updateCarousel() {
+      const angle = 360 / items.length;
+      const radius = 450;
+
+      items.forEach((item, index) => {
+        const itemAngle = angle * (index - currentIndex);
+        const x = Math.sin(itemAngle * Math.PI / 180) * radius;
+        const z = Math.cos(itemAngle * Math.PI / 180) * radius;
+        const scale = (z + radius) / (2 * radius);
+        const opacity = z > -radius / 2 ? 1 : 0.3;
+
+        item.style.transform = `
+          translateX(${x}px) 
+          translateZ(${z}px) 
+          scale(${scale})
+        `;
+        item.style.opacity = opacity;
+        item.style.zIndex = Math.round(scale * 100);
+      });
+
+      // Actualizar indicadores
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % items.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + items.length) % items.length;
+      updateCarousel();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateCarousel();
+    }
+
+    function toggleAutoPlay() {
+      isAutoPlaying = !isAutoPlaying;
+      
+      if (isAutoPlaying) {
+        autoPlayBtn.textContent = '⏸ Pausar';
+        autoPlayBtn.classList.add('playing');
+        autoPlayInterval = setInterval(nextSlide, 3000);
+      } else {
+        autoPlayBtn.textContent = '▶ Auto';
+        autoPlayBtn.classList.remove('playing');
+        clearInterval(autoPlayInterval);
+      }
+    }
+
+    // Event listeners
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      if (isAutoPlaying) toggleAutoPlay();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      if (isAutoPlaying) toggleAutoPlay();
+    });
+
+    autoPlayBtn.addEventListener('click', toggleAutoPlay);
+
+    // Controles de teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // Touch/Swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    carousel.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) nextSlide();
+      if (touchEndX - touchStartX > 50) prevSlide();
+    });
+
+    // Inicializar
+    updateCarousel();
+
+    // Funcionalidad del modal (ventana emergente)
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    // Agregar evento a todos los botones "Ordenar Ahora"
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.classList.contains('order-btn')) {
+        modalOverlay.classList.add('active');
+      }
+    });
+
+    // Cerrar modal al hacer clic en el botón cerrar
+    modalCloseBtn.addEventListener('click', function() {
+      modalOverlay.classList.remove('active');
+    });
+
+    // Cerrar modal al hacer clic fuera del contenido
+    modalOverlay.addEventListener('click', function(e) {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+      }
+    });
+  </script>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contacto">
+    <h2>Contáctanos</h2>
+    <div class="contacto-info">
+      <p> <img src="hogar.png" width="30" height="30"> <strong>Dirección:</strong> Av. Belgrano 148 Leon Rougues</p>
+      <p> <img src="smartphone.png" width="30" height="30"> <strong>Teléfono:</strong> 381-3537371  381-6205659</p>
+      <p> <img src="horario-de-trabajo.png" width="30" height="30"> <strong>Horario:</strong> Lun-Dom 20:00 PM - 02:00 AM</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Grill & Burguer - Todos los derechos reservados</p>
+    <p>Hecho con pasion y mucho amor por las hamburguesas</p>
+  </footer>
+
+</body>
+</html>

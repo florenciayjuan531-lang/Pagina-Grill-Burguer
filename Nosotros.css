@@ -1,0 +1,20 @@
+/* Estilo para el título */
+h1 {
+    text-align: center;        /* Centrar */
+    color: #EA2F14;            /* Cambiar color */
+    font-family: Arial, sans-serif;  /* Tipo de letra */
+    font-size: 40px;           /* Tamaño opcional */
+}
+
+/* Estilo para un párrafo o texto común */
+p {
+    text-align: left;          /* No centrar*/
+    color: #555;               /* Cambiar color */
+    font-family: 'Arial', sans-serif
+}
+h2{
+        text-align: center;
+        color: #EA2F14;
+        font-family: Arial, sans-serif;
+        font-size: 40px;
+}

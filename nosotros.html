@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Nosotros.css">
+</head>
+<body>
+    <h1> La historia de Grill & Burger</h1>
+    <p> La hitoria comenzo en 2023 cuando nos empezamos a obsesionar con las hamburguesas, probamos hamburguesas por distintos locales algunas cumplian con nuestras
+    expectativas y otras no por eso nos propusimos en crear y hacer hamburguesas que superen nuestras expectativas. Y en 2024 nos surgio la posibilidad de hacerlas 
+    para la gente en la muestra tecnica con nuestro grupo de compañeros y la verdad a la gente le encanto y volvieron mucho mas, y lo pensamos por mucho tiempo y decidimos
+    poner nuestro propio emprendimiento como pareja de hamburguesas y en el festival de la carreta de Leon Rugues nacio Grill & Burguer. Y en 2025 continuamos con 
+    el emprendimiento vendiden en la fiesta de Santa Rosa y os fue excelente al puento de que a las 00 nos quedamos sin stock y seguimos vendiendo en nuestras casas
+    y nos va muy bien. Continuara... </p>
+
+    <p>Mi nombre es Juan Ignacio Quinteros soy estudiante de 7°1 de informatica y mi passion es la gastronomia cosa que me gustaria estudiar como carrera secundaria ya 
+        que la principal es la ingenieria mecanica.
+        En nuestro emprendimiento cumplo con el roll de cheff, soy el encargado de preparar toda la metria prima como serian: las hamburguesas ya que son 100% caseras, preparar
+        las verduras que  tambien son de produccion propia ya que este año creamos una huerta. Saludoss
+         </p>
+
+         <p> Mi nombre es Villagra Maria Florencia soy estudiante de 7°1 de informatica y lo que yo voy a estudiar para el año que viene es psicologia y me gusta mucho
+            la parte de diseñar.
+            En el emprendiemiento cumplo el roll de deseñar los packaging y las publicidades y tambien estoy encargada de buscar nuevas ideas que podemos hacer de hamburguesa
+            para renovar el menu. Saludosss 
+         </p>
+</body>
+</html>
+
+
+
+
+<style>
+    .contenedor {
+        position: relative;
+        width: 900px;      /* Ajustá el tamaño que quieras */
+        height: 300px;
+        overflow: hidden;
+        cursor: ew-resize;
+        user-select: none;
+    }
+
+    .img1, .img2 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .img2 {
+        clip-path: inset(0 50% 0 0); /* La mitad inicial */
+    }
+
+    .barra {
+        position: absolute;
+        top: 0;
+        left: 50%; 
+        width: 4px;
+        height: 100%;
+        background: white; 
+        border: 2px solid black;
+        box-sizing: border-box;
+        cursor: ew-resize;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Una hamburguesa de Grill & Burguer te cambia el humor</h2>
+
+<div class="contenedor" id="comparador">
+    <img src="pareja enojada.png" class="img1">
+    <img src="pareja feliz.png" class="img2" id="img2">
+    <div class="barra" id="barra"></div>
+</div>
+
+<script>
+    const contenedor = document.getElementById("comparador");
+    const img2 = document.getElementById("img2");
+    const barra = document.getElementById("barra");
+
+    let arrastrando = false;
+
+    const mover = (e) => {
+        if (!arrastrando) return;
+        let rect = contenedor.getBoundingClientRect();
+        let x = (e.clientX || e.touches?.[0]?.clientX) - rect.left;
+
+        x = Math.max(0, Math.min(x, rect.width));
+
+        let porcentaje = (x / rect.width) * 100;
+
+        barra.style.left = porcentaje + "%";
+        img2.style.clipPath = `inset(0 ${100 - porcentaje}% 0 0)`;
+    };
+
+    barra.addEventListener("mousedown", () => arrastrando = true);
+    barra.addEventListener("touchstart", () => arrastrando = true);
+
+    document.addEventListener("mousemove", mover);
+    document.addEventListener("touchmove", mover);
+
+    document.addEventListener("mouseup", () => arrastrando = false);
+    document.addEventListener("touchend", () => arrastrando = false);
+</script>
+
+</body>
+</html>
